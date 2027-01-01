@@ -1,0 +1,146 @@
+<?xml version="1.0"?>
+<!--
+  差分轮移动机器人 URDF 模型（论文第三章机器人本体）
+  外形尺寸按论文 2.1.1 节的圆盘近似 r_r = 0.22 m 设计：
+    底盘 0.34 x 0.30 x 0.12 m，半对角线 0.227 m ≈ 0.22 m；
+    车轮半径 0.09 m，轮距 0.38 m（左右轮中心 y = ±0.19 m）；
+    前后各一个万向脚轮（半径 0.03 m，摩擦置零，代码中设置）。
+  机器人本体坐标系原点在底盘几何中心，z = 0 平面为底盘中心高度。
+  放到地面时 basePosition 的 z 取 0.15 m（= 轮半径 0.09 + 0.06）。
+-->
+<robot name="diffbot">
+
+  <!-- ================= 底盘 ================= -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="8.0"/>
+      <inertia ixx="0.0696" ixy="0" ixz="0" iyy="0.0867" iyz="0" izz="0.1370"/>
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.34 0.30 0.12"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.34 0.30 0.12"/></geometry>
+      <material name="chassis_blue"><color rgba="0.20 0.45 0.85 1.0"/></material>
+    </visual>
+  </link>
+
+  <!-- ================= 左驱动轮 ================= -->
+  <link name="left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.00108" ixy="0" ixz="0" iyy="0.00108" iyz="0" izz="0.00202"/>
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.04"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.04"/></geometry>
+      <material name="wheel_dark"><color rgba="0.12 0.12 0.12 1.0"/></material>
+    </visual>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 0.19 -0.06" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <!-- ================= 右驱动轮 ================= -->
+  <link name="right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.00108" ixy="0" ixz="0" iyy="0.00108" iyz="0" izz="0.00202"/>
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.04"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.04"/></geometry>
+      <material name="wheel_dark"><color rgba="0.12 0.12 0.12 1.0"/></material>
+    </visual>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 -0.19 -0.06" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <!-- ================= 前万向脚轮 ================= -->
+  <link name="front_caster">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.10"/>
+      <inertia ixx="0.000036" ixy="0" ixz="0" iyy="0.000036" iyz="0" izz="0.000036"/>
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><sphere radius="0.03"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><sphere radius="0.03"/></geometry>
+      <material name="caster_grey"><color rgba="0.55 0.55 0.55 1.0"/></material>
+    </visual>
+  </link>
+  <joint name="front_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_caster"/>
+    <origin xyz="0.13 0 -0.12" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ================= 后万向脚轮 ================= -->
+  <link name="rear_caster">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.10"/>
+      <inertia ixx="0.000036" ixy="0" ixz="0" iyy="0.000036" iyz="0" izz="0.000036"/>
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><sphere radius="0.03"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><sphere radius="0.03"/></geometry>
+      <material name="caster_grey"><color rgba="0.55 0.55 0.55 1.0"/></material>
+    </visual>
+  </link>
+  <joint name="rear_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rear_caster"/>
+    <origin xyz="-0.13 0 -0.12" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ================= 激光雷达（仅可视化，无碰撞） ================= -->
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.035" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.035" length="0.07"/></geometry>
+      <material name="lidar_red"><color rgba="0.85 0.15 0.15 1.0"/></material>
+    </visual>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0 0 0.10" rpy="0 0 0"/>
+  </joint>
+
+</robot>
